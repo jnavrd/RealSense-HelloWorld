@@ -15,7 +15,7 @@ set_target_properties(realsense2::realsense2 PROPERTIES
 )
 
 add_executable(proyecto0
-        main.cpp
+        src/main.cpp
 )
 
 target_link_libraries(proyecto0 PRIVATE
