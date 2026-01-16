@@ -16,10 +16,19 @@ set_target_properties(realsense2::realsense2 PROPERTIES
 
 add_executable(proyecto0
         src/main.cpp
+        include/config.h
+        include/realsense_pipeline.h
+        src/realsense_pipeline.cpp
+        src/depth_processing.cpp
+        include/depth_processing.h
 )
 
 target_link_libraries(proyecto0 PRIVATE
         realsense2::realsense2
 )
-target_include_directories(proyecto0 PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_include_directories(proyecto0
+        PRIVATE
+        ${OpenCV_INCLUDE_DIRS}
+        ${CMAKE_SOURCE_DIR}/include
+)
 target_link_libraries(proyecto0 PRIVATE ${OpenCV_LIBS})
