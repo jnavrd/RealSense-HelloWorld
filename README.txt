@@ -7,7 +7,7 @@ Basic depth camera visualization using Intel RealSense D435i/D415 cameras with C
 - Intel RealSense D435i
 - Intel RealSense D415
 
-### Main Components
+## Main Components
 
 - `configure_pipeline()`: Sets up RealSense camera streams
 - `normalize_depth_value()`: Maps depth distance to grayscale intensity
@@ -22,4 +22,4 @@ Basic depth camera visualization using Intel RealSense D435i/D415 cameras with C
 - [LearnOpenCV Tutorials](https://learnopencv.com/)
 
 
-**Goal:** Learn graphics programming fundamentals with real depth sensor data, progressing toward shader development and real-time rendering techniques.
+Goal: Learn fundamentals with real depth sensor data, progressing toward shader development and real-time rendering techniques.
