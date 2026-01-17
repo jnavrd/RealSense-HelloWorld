@@ -9,7 +9,6 @@ int main() {
     rs2::frame color1, color2;
     rs2::depth_frame depth = rs2::depth_frame(rs2::frame());
 
-
     try {
         //initialize pipelines
         rs2::pipeline pipe_d435i = configure_pipeline(SERIAL_D435I);
@@ -38,12 +37,15 @@ int main() {
 
             float depth_scale = get_depth_scale(pipe_d435i);
 
-            cv::Mat depth_img = depth_frame_to_grayscale(depth, depth_scale);    //normalize to grayscale
-            cv::Mat color_img(STREAM_HEIGHT, STREAM_WIDTH, CV_8UC3, (void*)color1.get_data());
+            cv::Mat grayscale_img = depth_frame_to_grayscale(depth, depth_scale);    //normalize to grayscale
+            //cv::Mat color_img(STREAM_HEIGHT, STREAM_WIDTH, CV_8UC3, (void*)color1.get_data());
+
+            cv::Mat colormap_img = to__pink_colormap(depth, grayscale_img);
 
             //visualize imgs
-            cv::imshow("Depth grayscale", depth_img);
-            cv::imshow("WINDOW Color 435i", color_img);
+            //cv::imshow("Depth grayscale", grayscale_img);
+            //cv::imshow("WINDOW Color 435i", color_img);
+            cv::imshow("Depth colormap", colormap_img);
 
             if(cv::waitKey(1) == 'q') break; //break si se presiona q
         }
